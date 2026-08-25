@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TTPRO | Agent Program</title>
+    <style>
+      * { box-sizing: border-box; }
+      @keyframes borderBlink {
+        0%, 100% { border-color: rgba(255, 215, 0, 0.28); }
+        50% { border-color: rgba(220, 20, 20, 0.95); }
+      }
+      .badge,
+      .btn,
+      .hero-card,
+      .card,
+      .proof-grid figure,
+      .referral-box,
+      .sites-slide img,
+      .carousel,
+      .socials a,
+      footer {
+        animation: borderBlink 1.8s ease-in-out infinite;
+      }
+      body {
+        margin: 0;
+        font-family: Georgia, 'Times New Roman', serif;
+        background: #000000;
+        color: #fff4c2;
+        line-height: 1.6;
+        position: relative;
+        overflow-x: hidden;
+      }
+      h1, h2, h3, .badge, .btn {
+        font-family: 'Copperplate', 'Rockwell', Georgia, serif;
+      }
+      h1, h2, h3 {
+        color: #FFD700;
+      }
+
+            body::before {
+              content: '';
+              position: fixed;
+              top: 0;
+              left: 0;
+              width: 100%;
+              height: 100%;
+              background: transparent;
+              pointer-events: none;
+              z-index: 0;
+            }
+
+            @keyframes gradientShift {
+              0% { background-position: 0% 50%; }
+              50% { background-position: 100% 50%; }
+              100% { background-position: 0% 50%; }
+            }
+
+            body > * {
+              position: relative;
+              z-index: 1;
+            }
+      a { text-decoration: none; }
+      img { max-width: 100%; display: block; }
+      .container {
+        width: min(1100px, 90%);
+        margin: 0 auto;
+      }
+      .hero {
+        padding: 80px 0 40px;
+        background: #000000;
+      }
+      .hero-content {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 30px;
+        align-items: center;
+      }
+      .badge {
+        display: inline-block;
+        padding: 8px 14px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        font-size: 12px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: #FFD700;
+        margin-bottom: 18px;
+      }
+      .logo {
+        height: 60px;
+        width: auto;
+        margin-bottom: 24px;
+        display: block;
+      }
+      h1, h2, h3, p { margin-top: 0; }
+      h1 {
+        font-size: clamp(2.5rem, 5vw, 5rem);
+        line-height: 1.05;
+        margin-bottom: 16px;
+      }
+      h1 span, h2 span { color: #FFD700; }
+      .subtitle {
+        font-size: 1.05rem;
+        max-width: 620px;
+        color: #fff4c2;
+        margin-bottom: 28px;
+      }
+      .button-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 14px 24px;
+        border-radius: 12px;
+        font-weight: 700;
+        transition: 0.2s ease;
+      }
+      .primary-btn {
+        background: linear-gradient(135deg, #5b7cff, #7e5bff);
+        color: #fff;
+      }
+      .secondary-btn {
+        background: transparent;
+        border: 1px solid rgba(255,255,255,0.2);
+        color: #FFD700;
+      }
+      .hero-visual {
+        display: flex;
+        justify-content: center;
+      }
+      .hero-card {
+        width: min(100%, 420px);
+        background: rgba(255,255,255,0.04);
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 22px;
+        padding: 22px;
+        box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+      }
+      .hero-card img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 16px;
+      }
+      .hero-card .meta {
+        font-size: 0.8rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #fff4c2;
+      }
+      section {
+        padding: 72px 0;
+      }
+      .section-head {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+      .section-head h2 {
+        font-size: clamp(2rem, 4vw, 3rem);
+        margin-bottom: 10px;
+      }
+      .section-head p {
+        color: #fff4c2;
+        max-width: 700px;
+        margin: 0 auto;
+      }
+      .feature-grid,
+      .rules-grid,
+      .proof-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 22px;
+      }
+      .card {
+        background: rgba(255,255,255,0.04);
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 18px;
+        padding: 28px 22px;
+      }
+      .amount {
+        font-size: 2rem;
+        font-weight: 800;
+        color: #FFD700;
+        margin-bottom: 12px;
+      }
+      .card h3 {
+        font-size: 1.2rem;
+        margin-bottom: 8px;
+      }
+      .card p, .card li {
+        color: #fff4c2;
+      }
+      .cta-wrap {
+        text-align: center;
+        margin-top: 28px;
+      }
+      .proof-grid figure {
+        margin: 0;
+        background: rgba(255,255,255,0.04);
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 18px;
+        overflow: hidden;
+      }
+      .proof-grid img {
+        width: 100%;
+        height: auto;
+        max-height: 360px;
+        object-fit: contain;
+        background: rgba(0, 0, 0, 0.18);
+      }
+      .proof-grid figcaption {
+        padding: 12px 14px;
+        color: #fff4c2;
+      }
+      .leader {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 30px;
+        align-items: center;
+      }
+      .leader-photo {
+        border-radius: 22px;
+        overflow: hidden;
+        border: 1px solid rgba(255,255,255,0.1);
+        position: relative;
+      }
+      .leader-slideshow {
+        position: relative;
+        width: 100%;
+        overflow: hidden;
+        border-radius: 22px;
+      }
+      .leader-slides {
+        display: flex;
+        transition: transform 0.8s ease-out;
+      }
+      .leader-slide {
+        min-width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .leader-slide img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      .leader-copy .title {
+        color: #FFD700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        font-size: 0.82rem;
+      }
+      .leader-copy p {
+        color: #fff4c2;
+      }
+      .socials {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 16px;
+      }
+      .socials a {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 14px;
+        border-radius: 12px;
+        background: rgba(255,255,255,0.05);
+        border: 1px solid rgba(255,255,255,0.08);
+        color: #fff;
+        transition: all 0.3s ease;
+      }
+      .socials a:hover {
+        background: rgba(255,255,255,0.15);
+        transform: translateY(-2px);
+        border-color: rgba(255,255,255,0.2);
+      }
+      .social-icon {
+        width: 20px;
+        height: 20px;
+        fill: currentColor;
+      }
+      .referral-box {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 26px;
+        align-items: center;
+        background: rgba(255,255,255,0.04);
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 22px;
+        padding: 30px;
+      }
+      .referral-box ul {
+        padding-left: 18px;
+        color: #fff4c2;
+      }
+      .referral-box > img {
+        width: 100%;
+        height: auto;
+        max-height: 320px;
+        object-fit: contain;
+        border-radius: 16px;
+        border: 1px solid rgba(255, 215, 0, 0.35);
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.3);
+      }
+      .highlight {
+        color: #ffd76e;
+        font-weight: 700;
+      }
+      .contact {
+        text-align: center;
+        padding-bottom: 70px;
+      }
+      footer {
+        background: #000000;
+        border-top: 1px solid rgba(255, 215, 0, 0.28);
+        padding: 26px 0;
+        text-align: center;
+        color: #fff4c2;
+      }
+      @media (max-width: 860px) {
+        .hero-content,
+        .leader,
+        .referral-box,
+        .feature-grid,
+        .rules-grid,
+        .proof-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .carousel {
+        position: relative;
+        max-width: 600px;
+        margin: 0 auto;
+        overflow: hidden;
+        border-radius: 18px;
+      }
+      .carousel-container {
+        display: flex;
+        transition: transform 0.5s ease-out;
+      }
+      .carousel-slide {
+        min-width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .carousel-slide img {
+        width: 100%;
+        height: auto;
+        border-radius: 18px;
+      }
+      .carousel-button {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(255, 255, 255, 0.3);
+        color: white;
+        border: none;
+        font-size: 24px;
+        padding: 12px 16px;
+        cursor: pointer;
+        border-radius: 4px;
+        transition: background 0.3s;
+        z-index: 10;
+      }
+      .carousel-button:hover {
+        background: rgba(255, 255, 255, 0.5);
+      }
+      .carousel-button.prev {
+        left: 10px;
+      }
+      .carousel-button.next {
+        right: 10px;
+      }
+      .carousel-dots {
+        position: absolute;
+        bottom: 15px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 8px;
+        z-index: 10;
+      }
+      .dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.4);
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+      .dot.active {
+        background: rgba(255, 255, 255, 0.9);
+      }
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 16px;
+        margin: 20px 0;
+      }
+      .sites-carousel {
+        position: relative;
+        max-width: 800px;
+        margin: 0 auto;
+        overflow: hidden;
+        border-radius: 18px;
+      }
+      .sites-carousel-container {
+        display: flex;
+        transition: transform 0.8s ease-out;
+      }
+      .sites-slide {
+        min-width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .sites-slide img {
+        width: min(78vw, 360px);
+        aspect-ratio: 1;
+        height: auto;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 3px solid rgba(255, 215, 0, 0.7);
+        box-shadow: 0 0 0 8px rgba(255, 215, 0, 0.08), 0 0 32px rgba(255, 215, 0, 0.35);
+        display: block;
+      }
+      .gallery-item {
+        position: relative;
+        overflow: hidden;
+        border-radius: 12px;
+        aspect-ratio: 1;
+        cursor: pointer;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+      .gallery-item:hover {
+        transform: scale(1.05);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      }
+      .gallery-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="container hero-content">
+        <div>
+          <img src="ttpro-logo.jpg" alt="TTPRO Logo" class="logo" />
+          <div class="badge">TTPRO Agent Program</div>
+          <h1>EARN MORE <span>•</span> GROW MORE <span>•</span> WIN MORE</h1>
+          <p class="subtitle">
+            Join a team built for growth, opportunity, and long-term success. Start your journey with TTPRO and unlock rewards through teamwork, consistency, and action.
+          </p>
+          <div class="button-row">
+            <a class="btn primary-btn" href="https://t.me/mamba0911" target="_blank" rel="noopener noreferrer">Message Us</a>
+            <a class="btn secondary-btn" href="https://t.me/+rJsk9-eT2AliYTRl" target="_blank" rel="noopener noreferrer">Join Our Team</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section>
+        <div class="container">
+          <div class="section-head">
+            <h2><span>SITES</span> UNDER US</h2>
+            <p>Discover our network of partner sites</p>
+          </div>
+          <div class="sites-carousel">
+            <div class="sites-carousel-container" id="sitesCarousel">
+              <div class="sites-slide"><img src="1.jpg" alt="Site 1" /></div>
+              <div class="sites-slide"><img src="2.jpg" alt="Site 2" /></div>
+              <div class="sites-slide"><img src="3.png" alt="Site 3" /></div>
+              <div class="sites-slide"><img src="4.jpg" alt="Site 4" /></div>
+              <div class="sites-slide"><img src="5.jpg" alt="Site 5" /></div>
+              <div class="sites-slide"><img src="6.jpg" alt="Site 6" /></div>
+              <div class="sites-slide"><img src="7.jpg" alt="Site 7" /></div>
+              <div class="sites-slide"><img src="8.jpg" alt="Site 8" /></div>
+              <div class="sites-slide"><img src="9.jpg" alt="Site 9" /></div>
+              <div class="sites-slide"><img src="10.jpg" alt="Site 10" /></div>
+              <div class="sites-slide"><img src="11.jpg" alt="Site 11" /></div>
+              <div class="sites-slide"><img src="12.png" alt="Site 12" /></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <div class="section-head">
+            <h2>About <span>Marjorie</span></h2>
+          </div>
+
+          <div class="leader">
+            <div class="leader-photo">
+              <div class="leader-slideshow">
+                <div class="leader-slides" id="leaderSlides">
+                  <div class="leader-slide">
+                    <img src="emem1.jpg" alt="Marjorie Coroña" />
+                  </div>
+                  <div class="leader-slide">
+                    <img src="emem2.jpg" alt="Marjorie Coroña" />
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="leader-copy">
+              <div class="title">Manager and Marketing Team Leader</div>
+              <h3>Marjorie Coroña</h3>
+              <p>
+                Hi, I'm <strong>Marjorie Coroña</strong>, leader of the <strong>TTPRO Team</strong>.
+              </p>
+              <p>
+                My mission is simple: to help motivated individuals build a stronger future through <strong>consistency, teamwork, discipline, and genuine opportunities for growth</strong>.
+              </p>
+              <p>
+                Whether you're starting from zero or ready to build and lead your own team, I'm here to provide guidance, support, and direction every step of the way.
+              </p>
+              <p>
+                At TTPRO, we believe that success is built through <strong>commitment, collaboration, and continuous growth</strong>.
+              </p>
+              <p>
+                <strong>Let's learn. Let's build. Let's grow together.</strong>
+              </p>
+              <div class="socials">
+                <a href="https://t.me/mamba0911" target="_blank" rel="noopener noreferrer">
+                  <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.334-.373-.121l-6.869 4.326-2.96-.924c-.64-.203-.658-.64.135-.954l11.566-4.461c.54-.203 1.01.131.84.951z"/>
+                  </svg>
+                  Telegram
+                </a>
+                <a href="https://www.facebook.com/profile.php?id=61589118121405" target="_blank" rel="noopener noreferrer">
+                  <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                  </svg>
+                  Facebook
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <div class="section-head">
+            <h2>Unlock Your <span>Rewards</span></h2>
+            <p>Grow with TTPRO and get access to benefits that recognize your consistency, your team, and your results.</p>
+          </div>
+
+          <div class="feature-grid">
+            <article class="card">
+              <div class="amount">₱88</div>
+              <h3>₱88 First Salary Bonus</h3>
+              <p>Automatic reflection on your first-time settlement.</p>
+            </article>
+
+            <article class="card">
+              <div class="amount">₱188</div>
+              <h3>₱188 First Salary Bonus</h3>
+              <p>Join our Telegram channel and group and get a one-time ₱188 bonus on your first salary settlement.</p>
+            </article>
+
+            <article class="card">
+              <div class="amount">₱500</div>
+              <h3>Refer Friends &amp; Earn</h3>
+              <p>Refer your friends and earn a ₱500 referral reward when they join and qualify.</p>
+            </article>
+          </div>
+
+          <div class="cta-wrap">
+            <a class="btn primary-btn" href="https://t.me/+rJsk9-eT2AliYTRl" target="_blank" rel="noopener noreferrer">Get Started on Telegram →</a>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <div class="section-head">
+            <h2>Proof of <span>Withdrawal</span></h2>
+            <p>Follow the latest withdrawal updates and settlement information shared by the TTPRO community.</p>
+          </div>
+
+          <div class="proof-grid">
+            <figure>
+              <img src="a.jpg" alt="Proof of withdrawal A" />
+              <figcaption>Proof A</figcaption>
+            </figure>
+            <figure>
+              <img src="b.jpg" alt="Proof of withdrawal B" />
+              <figcaption>Proof B</figcaption>
+            </figure>
+            <figure>
+              <img src="c.jpg" alt="Proof of withdrawal C" />
+              <figcaption>Proof C</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <div class="section-head">
+            <h2>Agent Rules <span>&amp; Earnings</span></h2>
+            <p>Clear guidelines, benefits, and earning opportunities for every TTPRO agent.</p>
+          </div>
+
+          <div class="rules-grid">
+            <article class="card">
+              <h3>Agent Guidelines</h3>
+              <p>Here are the rules and guidelines for all agents:</p>
+              <ul>
+                <li>Earn ₱25–₱300 per qualified FTD.</li>
+                <li>FTD is based on deposits, valid betting, redeposits, and player win/loss performance.</li>
+                <li>Your earnings depend on player quality and activity.</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <h3>Agent Benefits</h3>
+              <ul>
+                <li>Earn up to ₱300 per FTD.</li>
+                <li>Unlimited salary requests.</li>
+                <li>Daily or weekly payouts.</li>
+                <li>Data updates every 2 hours.</li>
+                <li>Minimum of 5 qualified players per request.</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <h3>Rules</h3>
+              <ul>
+                <li>No fake or duplicate accounts.</li>
+                <li>No duplicate IP addresses or devices.</li>
+                <li>No fraudulent activity.</li>
+                <li>No PVP or live games.</li>
+                <li>Only legitimate and qualified players will be counted.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <div class="section-head">
+            <h2>Refer a Friend &amp; <span>Earn ₱500!</span></h2>
+          </div>
+
+          <div class="referral-box">
+            <div>
+              <h3>Grow Your Team, Earn More</h3>
+              <p>
+                Earn ₱500 when your referred agent successfully recruits 20 or more qualified players.
+              </p>
+              <ul>
+                <li>No maximum reward limit</li>
+                <li>Earn multiple referral rewards</li>
+                <li>48-hour review period</li>
+                <li>Automatic credit after approval</li>
+              </ul>
+              <p>The more qualified agents you invite, the more you can earn.</p>
+              <p class="highlight">INVITE. BUILD. GROW. EARN WITH 777NV!</p>
+              <a class="btn primary-btn" href="https://t.me/mamba0911" target="_blank" rel="noopener noreferrer">Message Us Today 🔥</a>
+            </div>
+
+            <img src="bonus.jpg" alt="777NV bonus promotion" />
+          </div>
+        </div>
+      </section>
+
+      <section class="contact">
+        <div class="container">
+          <h2>Interested in <span>Joining?</span></h2>
+          <p>
+            If you are interested to know the details, message us on Telegram to learn more and become part of our team.
+          </p>
+          <a class="btn primary-btn" href="https://t.me/+rJsk9-eT2AliYTRl" target="_blank" rel="noopener noreferrer">Join TTPRO Telegram Group</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <img src="ttpro-logo.jpg" alt="TTPRO Logo" style="margin:0 auto 12px; width:90px;" />
+        <div>TTPRO</div>
+        <p>© 2026 TTPRO. All rights reserved.</p>
+      </div>
+    </footer>
+    <script>
+      // Leader Slideshow Auto-Play
+      let leaderCurrentSlide = 0;
+      const leaderSlides = document.getElementById('leaderSlides');
+      const leaderSlideItems = document.querySelectorAll('.leader-slide');
+      let leaderAutoPlayInterval;
+
+      function showLeaderSlide(index) {
+        if (index >= leaderSlideItems.length) {
+          leaderCurrentSlide = 0;
+        } else if (index < 0) {
+          leaderCurrentSlide = leaderSlideItems.length - 1;
+        } else {
+          leaderCurrentSlide = index;
+        }
+        leaderSlides.style.transform = `translateX(-${leaderCurrentSlide * 100}%)`;
+      }
+
+      function nextLeaderSlide() {
+        showLeaderSlide(leaderCurrentSlide + 1);
+      }
+
+      function startLeaderAutoPlay() {
+        leaderAutoPlayInterval = setInterval(nextLeaderSlide, 4000); // Change every 4 seconds
+      }
+
+      function resetLeaderAutoPlay() {
+        clearInterval(leaderAutoPlayInterval);
+        startLeaderAutoPlay();
+      }
+
+      // Start auto-play on page load
+      if (leaderSlides) {
+        startLeaderAutoPlay();
+        
+        // Reset auto-play on any manual interaction
+        leaderSlides.parentElement.addEventListener('mouseenter', () => {
+          clearInterval(leaderAutoPlayInterval);
+        });
+        
+        leaderSlides.parentElement.addEventListener('mouseleave', () => {
+          startLeaderAutoPlay();
+        });
+      }
+
+      // Sites Carousel Auto-Play
+      let sitesCurrentSlide = 0;
+      const sitesCarousel = document.getElementById('sitesCarousel');
+      const sitesSlideItems = document.querySelectorAll('.sites-slide');
+      let sitesAutoPlayInterval;
+
+      function showSitesSlide(index) {
+        if (index >= sitesSlideItems.length) {
+          sitesCurrentSlide = 0;
+        } else if (index < 0) {
+          sitesCurrentSlide = sitesSlideItems.length - 1;
+        } else {
+          sitesCurrentSlide = index;
+        }
+        sitesCarousel.style.transform = `translateX(-${sitesCurrentSlide * 100}%)`;
+      }
+
+      function nextSitesSlide() {
+        showSitesSlide(sitesCurrentSlide + 1);
+      }
+
+      function startSitesAutoPlay() {
+        sitesAutoPlayInterval = setInterval(nextSitesSlide, 5000); // Change every 5 seconds
+      }
+
+      // Start auto-play on page load
+      if (sitesCarousel) {
+        startSitesAutoPlay();
+        
+        // Pause on hover
+        sitesCarousel.parentElement.addEventListener('mouseenter', () => {
+          clearInterval(sitesAutoPlayInterval);
+        });
+        
+        // Resume on mouse leave
+        sitesCarousel.parentElement.addEventListener('mouseleave', () => {
+          startSitesAutoPlay();
+        });
+      }
+
+      // Gallery Carousel with manual controls
+      let currentSlide = 0;
+      const slides = document.querySelectorAll('.carousel-slide');
+      const carousel = document.getElementById('carouselContainer');
+      const dots = document.querySelectorAll('.dot');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      let startX = 0;
+      let currentX = 0;
+      let isDragging = false;
+
+      function showSlide(index) {
+        if (index >= slides.length) {
+          currentSlide = 0;
+        } else if (index < 0) {
+          currentSlide = slides.length - 1;
+        } else {
+          currentSlide = index;
+        }
+        carousel.style.transform = `translateX(-${currentSlide * 100}%)`;
+        
+        dots.forEach(dot => dot.classList.remove('active'));
+        dots[currentSlide].classList.add('active');
+      }
+
+      function nextSlide() {
+        showSlide(currentSlide + 1);
+      }
+
+      function prevSlide() {
+        showSlide(currentSlide - 1);
+      }
+
+      nextBtn.addEventListener('click', nextSlide);
+      prevBtn.addEventListener('click', prevSlide);
+
+      dots.forEach(dot => {
+        dot.addEventListener('click', (e) => {
+          showSlide(parseInt(e.target.dataset.index));
+        });
+      });
+
+      // Swipe functionality
+      carousel.addEventListener('touchstart', (e) => {
+        isDragging = true;
+        startX = e.touches[0].clientX;
+      }, false);
+
+      carousel.addEventListener('touchmove', (e) => {
+        if (!isDragging) return;
+        currentX = e.touches[0].clientX;
+      }, false);
+
+      carousel.addEventListener('touchend', () => {
+        isDragging = false;
+        const diff = startX - currentX;
+        
+        if (diff > 50) {
+          nextSlide();
+        } else if (diff < -50) {
+          prevSlide();
+        }
+      }, false);
+
+      // Mouse drag support
+      carousel.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        startX = e.clientX;
+      });
+
+      carousel.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        currentX = e.clientX;
+      });
+
+      carousel.addEventListener('mouseup', () => {
+        isDragging = false;
+        const diff = startX - currentX;
+        
+        if (diff > 50) {
+          nextSlide();
+        } else if (diff < -50) {
+          prevSlide();
+        }
+      });
+
+      carousel.addEventListener('mouseleave', () => {
+        isDragging = false;
+      });
+    </script>
+  </body>
+</html>
