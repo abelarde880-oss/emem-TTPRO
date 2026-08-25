@@ -797,6 +797,7 @@
       let isDragging = false;
 
       function showSlide(index) {
+        if (!carousel || !slides.length) return;
         if (index >= slides.length) {
           currentSlide = 0;
         } else if (index < 0) {
@@ -807,7 +808,7 @@
         carousel.style.transform = `translateX(-${currentSlide * 100}%)`;
         
         dots.forEach(dot => dot.classList.remove('active'));
-        dots[currentSlide].classList.add('active');
+        dots[currentSlide]?.classList.add('active');
       }
 
       function nextSlide() {
@@ -818,8 +819,8 @@
         showSlide(currentSlide - 1);
       }
 
-      nextBtn.addEventListener('click', nextSlide);
-      prevBtn.addEventListener('click', prevSlide);
+      nextBtn?.addEventListener('click', nextSlide);
+      prevBtn?.addEventListener('click', prevSlide);
 
       dots.forEach(dot => {
         dot.addEventListener('click', (e) => {
@@ -828,17 +829,17 @@
       });
 
       // Swipe functionality
-      carousel.addEventListener('touchstart', (e) => {
+      carousel?.addEventListener('touchstart', (e) => {
         isDragging = true;
         startX = e.touches[0].clientX;
       }, false);
 
-      carousel.addEventListener('touchmove', (e) => {
+      carousel?.addEventListener('touchmove', (e) => {
         if (!isDragging) return;
         currentX = e.touches[0].clientX;
       }, false);
 
-      carousel.addEventListener('touchend', () => {
+      carousel?.addEventListener('touchend', () => {
         isDragging = false;
         const diff = startX - currentX;
         
@@ -850,17 +851,17 @@
       }, false);
 
       // Mouse drag support
-      carousel.addEventListener('mousedown', (e) => {
+      carousel?.addEventListener('mousedown', (e) => {
         isDragging = true;
         startX = e.clientX;
       });
 
-      carousel.addEventListener('mousemove', (e) => {
+      carousel?.addEventListener('mousemove', (e) => {
         if (!isDragging) return;
         currentX = e.clientX;
       });
 
-      carousel.addEventListener('mouseup', () => {
+      carousel?.addEventListener('mouseup', () => {
         isDragging = false;
         const diff = startX - currentX;
         
@@ -871,7 +872,7 @@
         }
       });
 
-      carousel.addEventListener('mouseleave', () => {
+      carousel?.addEventListener('mouseleave', () => {
         isDragging = false;
       });
     </script>
